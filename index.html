@@ -1,506 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xiufeng Liu - Senior Researcher, DTU</title>
-    <meta name="description" content="Xiufeng Liu - Senior Researcher at DTU specializing in energy systems, smart meter analytics, and data-driven sustainability">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xiufeng Liu · Senior Researcher at DTU</title>
+<meta name="description" content="Xiufeng Liu, Senior Researcher at the Technical University of Denmark. Research in machine learning, time-series forecasting, and data systems for energy.">
+<link rel="canonical" href="https://xiufengliu.github.io/">
+<style>
+:root{color-scheme:light;--ink:#152840;--muted:#465669;--blue:#1f4e7a;--line:#d6dde5;--paper:#fafaf7;--surface:#f0f4f7;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 var(--sans)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.22}h1,h2{font-family:var(--serif);font-weight:normal}a{color:var(--blue);text-underline-offset:.19em}a:hover{text-decoration-thickness:.13em}a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}img{display:block;max-width:100%;height:auto}
+.wrap{width:min(100% - 3rem,66rem);margin-inline:auto}.skip{position:absolute;top:.5rem;left:.5rem;z-index:2;padding:.5rem 1rem;background:white;transform:translateY(-160%)}.skip:focus{transform:none}
+header{border-bottom:1px solid var(--line)}nav{padding:1.05rem 0;display:flex;gap:.45rem 1.2rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.brand{font-family:var(--serif);font-size:1.2rem;color:var(--ink)}.nav-links,.links{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;margin:0;padding:0;list-style:none}.nav-links{font-size:.9rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,13rem);gap:clamp(1.5rem,6vw,5.25rem);align-items:start;padding:clamp(2.4rem,7vw,5.6rem) 0 clamp(2.5rem,6vw,4.25rem)}.eyebrow{text-transform:uppercase;font-weight:700;letter-spacing:.12em;font-size:.82rem;color:var(--blue)}h1{font-size:clamp(3rem,8vw,5.6rem);letter-spacing:-.05em;margin:.25rem 0 .5rem}.affiliation{font-weight:600}.intro{font-size:clamp(1.05rem,2.2vw,1.25rem);max-width:58ch;margin:1.05rem 0;color:var(--muted)}.hero .links{font-size:.9rem;font-weight:600;gap:.4rem 1.15rem}.portrait{margin:0;padding:.45rem;background:white;border:1px solid var(--line)}.portrait img{width:100%;background:var(--surface)}
+.block{border-top:1px solid var(--line);padding:clamp(2rem,4.5vw,3.5rem) 0;display:grid;grid-template-columns:minmax(10rem,13rem) minmax(0,1fr);gap:.9rem clamp(1rem,4vw,3rem);align-items:start}.block h2{font-size:clamp(1.65rem,3vw,2.15rem);letter-spacing:-.025em}.block h3{font-size:1.04rem;font-weight:650}.flow>*+*{margin-top:1.1rem}.prose{color:var(--muted);max-width:74ch}.highlights{border-left:3px solid var(--blue);background:var(--surface);padding:1.1rem 1.35rem}.highlights h3{font-family:var(--serif);font-size:1.22rem}.highlights p+p,.highlights h3+p{margin-top:.35rem}.label,.meta,.year{font-size:.88rem;color:var(--muted)}.label{font-weight:700;color:var(--blue);letter-spacing:.04em}.research-list{margin:0;padding-left:1.2rem}.research-list li+li{margin-top:.65rem}
+.publication,.project{border-top:1px solid var(--line);padding:1rem 0}.publication{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:.75rem}.publication:first-of-type,.project:first-of-type{margin-top:.25rem}.publication h3 a,.project h3 a{text-decoration:none}.publication h3 a:hover,.project h3 a:hover{text-decoration:underline}.publication p,.project p{margin-top:.22rem}.publication .year{font-variant-numeric:tabular-nums;padding-top:.1rem}.pub-authors,.project p:last-child{color:var(--muted)}.pub-venue{font-size:.88rem;color:var(--muted)}details{margin-top:.8rem}summary{width:fit-content;color:var(--blue);cursor:pointer;font-weight:650;margin-bottom:.65rem}.project .label{display:block;margin-bottom:.24rem}.columns{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}.columns ul{margin:.35rem 0 0;padding-left:1.2rem}.news-list{margin:.6rem 0 0;padding-left:1.2rem}.news-list li+li{margin-top:.45rem}
+footer{border-top:1px solid var(--line);padding:1.35rem 0 2rem;color:var(--muted);font-size:.9rem}
+@media(max-width:44rem){.block{grid-template-columns:1fr}.nav-links{gap:.45rem .9rem}.hero{gap:1.2rem}.columns{grid-template-columns:1fr}}
+@media(max-width:31rem){.wrap{width:calc(100% - 2rem)}.hero{grid-template-columns:1fr}.portrait{grid-row:1;width:7rem}.publication{grid-template-columns:1fr;gap:.15rem}nav{align-items:flex-start;flex-direction:column}.hero .links{gap:.4rem .8rem}}
+</style>
 </head>
 <body>
-    <header class="header">
-        <div class="container">
-            <nav class="main-nav">
-                <div class="nav-brand">
-                    <a href="#home" class="logo">Xiufeng Liu</a>
-                    <span class="nav-tagline">Senior Researcher, DTU</span>
-                </div>
-                <ul class="nav-menu">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#research">Research</a></li>
-                    <li><a href="#publications">Publications</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#teaching">Teaching</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <section class="hero" id="home">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1 class="hero-title">Xiufeng Liu</h1>
-                    <p class="hero-subtitle">Senior Researcher, Ph.D.</p>
-                    <div class="hero-affiliation">
-                        <p>Department of Technology, Management and Economics</p>
-                        <p>Technical University of Denmark</p>
-                    </div>
-                    <div class="hero-links">
-                        <a href="mailto:xiuli@dtu.dk" class="btn btn-primary">
-                            <i class="fas fa-envelope"></i> Contact
-                        </a>
-                        <a href="https://scholar.google.com/citations?user=pbf7EH4AAAAJ&hl=en" class="btn btn-secondary" target="_blank">
-                            <i class="fas fa-graduation-cap"></i> Scholar
-                        </a>
-                        <a href="https://github.com/xiufengliu" class="btn btn-secondary" target="_blank">
-                            <i class="fab fa-github"></i> GitHub
-                        </a>
-                    </div>
-                </div>
-                <div class="hero-image">
-                    <div class="image-wrapper">
-                        <img src="xiufeng.png" alt="Dr. Xiufeng Liu" onerror="this.onerror=null;this.src='https://placehold.co/350x450/2c5282/ffffff?text=XL';">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <main>
-        <section id="about" class="section about-section">
-            <div class="container">
-                <h2 class="section-title">About</h2>
-                <div class="about-content">
-                    <div class="about-main">
-                        <p class="lead">
-                            I am a Senior Researcher at the Technical University of Denmark, focusing on trustworthy data platforms and AI applications for accelerating the energy transition. My research bridges smart meter analytics, intelligent energy systems, and evidence-based policy for climate-neutral cities.
-                        </p>
-                        <p>
-                            I received my Ph.D. in Computer Science from Aalborg University and have held research positions at Åbo Akademi University, the University of Waterloo, and IBM Toronto Research. My work combines large-scale data platforms, machine learning, and behavioral insights to support utilities and policy makers with actionable intelligence.
-                        </p>
-                        <p>
-                            My research interests span smart meter data analytics, scalable data management, IoT platforms, and privacy-preserving machine learning for energy systems. I actively collaborate with public authorities, industry partners, and interdisciplinary research teams across Europe, North America, and Asia.
-                        </p>
-                    </div>
-                    <div class="about-sidebar">
-                        <div class="info-box">
-                            <h3>Research Interests</h3>
-                            <ul class="interest-list">
-                                <li>Smart meter analytics</li>
-                                <li>Energy system modeling</li>
-                                <li>Machine learning for sustainability</li>
-                                <li>Data-driven policy design</li>
-                                <li>IoT and sensor networks</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="research" class="section research-section">
-            <div class="container">
-                <h2 class="section-title">Research Areas</h2>
-                <div class="research-grid">
-                    <div class="research-card">
-                        <div class="research-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <h3>Smart Meter Analytics</h3>
-                        <p>Developing scalable data platforms and benchmarking systems for smart meter data analysis, enabling utilities to extract actionable insights from large-scale energy consumption data.</p>
-                    </div>
-                    <div class="research-card">
-                        <div class="research-icon">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <h3>Machine Learning for Energy</h3>
-                        <p>Advancing privacy-preserving federated learning, anomaly detection, and AI robustness for energy theft detection, demand forecasting, and electrification insights.</p>
-                    </div>
-                    <div class="research-card">
-                        <div class="research-icon">
-                            <i class="fas fa-network-wired"></i>
-                        </div>
-                        <h3>IoT & Data Platforms</h3>
-                        <p>Designing trustworthy IoT platforms that connect behavioral and technical energy data, supporting decision-making for municipalities and distribution system operators.</p>
-                    </div>
-                    <div class="research-card">
-                        <div class="research-icon">
-                            <i class="fas fa-leaf"></i>
-                        </div>
-                        <h3>Urban Sustainability</h3>
-                        <p>Creating evidence-based tools for climate-neutral cities, including behavioral models for air quality, carbon reduction strategies, and industrial energy flexibility markets.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="news" class="section news-section">
-            <div class="container">
-                <h2 class="section-title">Recent Highlights</h2>
-                <div class="news-list">
-                    <article class="news-item">
-                        <span class="news-date">2024-2025</span>
-                        <div class="news-content">
-                            <h3>New Book on AI Futures</h3>
-                            <p>Co-authored <em>AI全景探索: 人工智能的未来之旅</em>, offering a multidisciplinary perspective on responsible AI and energy innovation (Mandarin edition, 2024).</p>
-                        </div>
-                    </article>
-                    <article class="news-item">
-                        <span class="news-date">2024</span>
-                        <div class="news-content">
-                            <h3>Privacy-Preserving Energy Analytics</h3>
-                            <p>Published heterogeneous federated learning framework for electricity theft detection in <em>Applied Energy</em>, enabling utilities to collaborate without sharing raw data.</p>
-                        </div>
-                    </article>
-                    <article class="news-item">
-                        <span class="news-date">2021</span>
-                        <div class="news-content">
-                            <h3>EU H2020 ClairCity Project</h3>
-                            <p>Delivered behavioral models and interactive tools that informed urban carbon and air quality strategies across six European cities.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="section projects-section">
-            <div class="container">
-                <h2 class="section-title">Selected Projects</h2>
-                <div class="project-list">
-                    <article class="project-item">
-                        <div class="project-header">
-                            <h3><a href="https://github.com/freepose/pyFAST" target="_blank">⭐ pyFAST: Advanced Time Series Framework</a></h3>
-                            <span class="project-badge">Featured</span>
-                        </div>
-                        <p class="project-description">A research-driven, modular PyTorch framework for advanced time series analysis, excelling in multi-source and sparse data scenarios. Features LLM-inspired architectures, Variational Autoencoders, and classical models. ⭐ 53 stars, 7 forks on GitHub.</p>
-                        <div class="project-meta">
-                            <span><i class="fab fa-github"></i> Open Source</span>
-                            <span><i class="fas fa-star"></i> 53 Stars</span>
-                            <span><i class="fas fa-code-branch"></i> 7 Forks</span>
-                        </div>
-                    </article>
-                    <article class="project-item">
-                        <div class="project-header">
-                            <h3>OPTIX: Optimising Positive-Energy Districts</h3>
-                            <span class="project-badge">Active</span>
-                        </div>
-                        <p class="project-description">Optimising Positive-Energy Districts through interoperable Digital Platforms. EU project, Period: Dec 2024 - Dec 2027.</p>
-                        <div class="project-meta">
-                            <span><i class="fas fa-user"></i> Project Participant</span>
-                            <span><i class="fas fa-calendar"></i> 2024-2027</span>
-                        </div>
-                    </article>
-                    <article class="project-item">
-                        <div class="project-header">
-                            <h3>ANSWER: Wind-Solar Energy Prediction</h3>
-                            <span class="project-badge">Active</span>
-                        </div>
-                        <p class="project-description">A heterogeneous distributed prediction model for wind-solar energy production. Period: Apr 2024 - Mar 2026.</p>
-                        <div class="project-meta">
-                            <span><i class="fas fa-user"></i> Main Supervisor</span>
-                            <span><i class="fas fa-calendar"></i> 2024-2026</span>
-                        </div>
-                    </article>
-                    <article class="project-item">
-                        <div class="project-header">
-                            <h3>S3EM: Semantic 3D Energy Model</h3>
-                            <span class="project-badge">MSCA</span>
-                        </div>
-                        <p class="project-description">Marie Skłodowska-Curie Actions project developing a Semantic 3D Energy Model for building-integrated photovoltaics (BIPV) systems. Uses multimodal sensing and reinforcement learning to map solar potential on rooftops and facades, optimise BIPV placement, and coordinate with other energy systems for climate-positive prosumer districts.</p>
-                        <div class="project-meta">
-                            <span><i class="fas fa-award"></i> Funded under MSCA</span>
-                            <span><i class="fas fa-hashtag"></i> Grant ID: 101154277</span>
-                            <span><i class="fas fa-scroll"></i> DOI: 10.3030/101154277</span>
-                            <span><i class="fas fa-calendar"></i> Feb 2025 – Jan 2027</span>
-                            <span><i class="fas fa-euro-sign"></i> EU Contribution: €214,934.40</span>
-                            <span><i class="fas fa-university"></i> Coordinated by DTU (Denmark)</span>
-                            <span><i class="fas fa-seedling"></i> Priorities: Digital agenda, Clean air, AI, Climate action, Biodiversity</span>
-                        </div>
-                    </article>
-                    <article class="project-item">
-                        <div class="project-header">
-                            <h3><a href="https://www.begonia-project.eu/" target="_blank">BEGONIA: Cross-border Operational Digital Platforms</a></h3>
-                            <span class="project-badge">Horizon Europe CSA</span>
-                        </div>
-                        <p class="project-description">EU Coordination and Support Action accelerating digital transformation across energy and transport via interoperable Operational Digital Platforms. BEGONIA mobilises European data, cloud, edge, and connectivity assets to standardise cross-border processes, integrate renewables, and decarbonise mobility through DTU-led partnerships spanning Denmark, Spain, Greece, Belgium, and Austria.</p>
-                        <div class="project-meta">
-                            <span><i class="fas fa-play-circle"></i> Jan 2024 – Mar 2026</span>
-                            <span><i class="fas fa-coins"></i> Budget ≈ €4M</span>
-                            <span><i class="fas fa-globe-europe"></i> Partners: DTU, CEMOSA, plus GR/BE/AT stakeholders</span>
-                            <span><i class="fas fa-route"></i> Use cases: cross-border TSOs/DSOs, EV infrastructure, renewable aggregation</span>
-                            <span><i class="fas fa-bullseye"></i> Focus: interoperability, regulatory frameworks, data spaces, sustainability</span>
-                        </div>
-                    </article>
-                    <article class="project-item">
-                        <div class="project-header">
-                            <h3><a href="https://www.re-integrate-au.eu/" target="_blank">RE-INTEGRATE: Transdisciplinary Climate-Compatible Energy Strategies</a></h3>
-                            <span class="project-badge">Climate, Energy & Mobility</span>
-                        </div>
-                        <p class="project-description">Horizon Europe action aligning EU–African Union energy planning ecosystems through inclusive modelling toolkits, local capacity building, and context-specific climate-compatible pathways. Deploys 3E models across eight AU contexts to co-create credible, independent strategies for integrated energy, climate, and socioeconomic development.</p>
-                        <div class="project-meta">
-                            <span><i class="fas fa-hashtag"></i> Grant ID: 101118217</span>
-                            <span><i class="fas fa-scroll"></i> DOI: 10.3030/101118217</span>
-                            <span><i class="fas fa-calendar"></i> Sep 2023 – Feb 2027</span>
-                            <span><i class="fas fa-euro-sign"></i> EU Contribution: €2,329,860</span>
-                            <span><i class="fas fa-university"></i> Coordinated by KTH (Sweden)</span>
-                            <span><i class="fas fa-seedling"></i> Priorities: Digital agenda, Clean air, AI, Climate action, Biodiversity</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="publications" class="section publications-section">
-            <div class="container">
-                <h2 class="section-title">Selected Publications</h2>
-                <p class="section-intro">
-                    Full publication list available on 
-                    <a href="https://scholar.google.com/citations?user=pbf7EH4AAAAJ&hl=en" target="_blank">Google Scholar</a> and 
-                    <a href="https://orcid.org/0000-0001-5133-6688" target="_blank">ORCID</a>. 
-                    Recent highlights include:
-                </p>
-                <div class="publications-content">
-                    <div class="publications-list">
-                        <article class="pub-item">
-                            <span class="pub-year">2026</span>
-                            <div class="pub-details">
-                                <p class="pub-title">Beyond Missing Data Imputation: Information-Theoretic Coupling of Missingness and Class Imbalance for Optimal Irregular Time Series Classification</p>
-                                <p class="pub-authors">Qin, X., Liu, M., Wang, W., Li, S., Li, T., <strong>Liu, X.</strong>, & Cheng, X.</p>
-                                <p class="pub-venue"><em>AAAI 2026</em> (Oral). Presents SPECTRA combining frequency-guided encoders, missingness modeling, and prototype-based classification under irregular time series.</p>
+<a class="skip" href="#content">Skip to content</a>
+<header id="home"><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#home">Xiufeng Liu</a>
+<ul class="nav-links"><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#projects">Projects</a></li><li><a href="#teaching">Supervision</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav></header>
+<main class="wrap" id="content">
+<section class="hero" aria-labelledby="name">
+<div><p class="eyebrow">Technical University of Denmark</p><h1 id="name">Xiufeng Liu</h1>
+<p class="affiliation">Senior Researcher · DTU Management</p>
+<p class="intro">I develop machine learning methods and data systems for energy forecasting, anomaly detection, and operational decisions in buildings, power grids, and urban districts.</p>
+<ul class="links"><li><a href="https://orbit.dtu.dk/en/persons/xiufeng-liu/">DTU Orbit</a></li><li><a href="https://scholar.google.com/citations?user=pbf7EH4AAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://orcid.org/0000-0001-5133-6688">ORCID</a></li><li><a href="https://github.com/xiufengliu">GitHub</a></li><li><a href="mailto:xiuli@dtu.dk">Email</a></li></ul></div>
+<figure class="portrait"><img src="xiufeng.png" alt="Portrait of Xiufeng Liu" width="341" height="447" decoding="async"></figure>
+</section>
+<section class="block" id="research" aria-labelledby="research-title"><h2 id="research-title">Research</h2><div class="flow">
+<p class="prose">My work starts with a practical question: how can energy operators make better decisions when data are incomplete, distributed across sites, or changing over time?</p>
+<ul class="research-list"><li><strong>Energy forecasting and analytics.</strong> Explainable forecasts for electricity, district heating and renewable generation, and anomaly detection in smart-meter data.</li><li><strong>Learning from distributed and multimodal data.</strong> Federated learning, irregular time series, and combining sensor signals with contextual information using language models.</li><li><strong>Decision support for buildings and districts.</strong> Online optimisation, digital energy models, and interoperable platforms for local renewable energy and flexibility.</li></ul>
+</div></section>
+<section class="block" id="news" aria-labelledby="news-title"><h2 id="news-title">Highlights</h2><div class="flow">
+<article class="highlights"><p class="label">Forthcoming book · Springer</p><h3><a href="https://link.springer.com/book/9789819238996">Deep Learning for Energy Forecasting</a></h3><p class="prose">From RNNs to Transformers: Building Production-Ready Forecasters. Covers model design, uncertainty, reproducible evaluation, and deployment for energy time series.</p></article>
+<ul class="news-list"><li><a href="#publications">2026 publications</a> include work on building energy optimisation, multimodal forecasting, and solar nowcasting.</li><li><a href="#teaching">Spring 2027 MSc supervision</a> includes explainable forecasting for district heating and electricity demand.</li></ul>
+</div></section>
+<section class="block" id="publications" aria-labelledby="publications-title"><h2 id="publications-title">Selected publications</h2><div>
+<p class="prose">For the complete record, see <a href="https://orbit.dtu.dk/en/persons/xiufeng-liu/publications/">DTU Orbit</a> or <a href="https://scholar.google.com/citations?user=pbf7EH4AAAAJ&amp;hl=en">Google Scholar</a>.</p>
+<article class="publication"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1109/TSG.2026.3741935">Physics-Informed Online Optimization for Building Energy Management: Exploiting Thermal Dynamics as Constraint Structure</a></h3><p class="pub-authors"><strong>Liu, X.</strong>, Chen, Q., Nielsen, P. S., &amp; Liu, R.</p><p class="pub-venue">IEEE Transactions on Smart Grid · Accepted / in press</p></div></article>
+<article class="publication"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1016/j.engappai.2026.115920">Large language model-enhanced multimodal fusion for building energy consumption forecasting</a></h3><p class="pub-authors">Chen, Z. A., Wang, C. F., Peng, J. Y., <strong>Liu, X. F.</strong>, &amp; Niu, Z. B.</p><p class="pub-venue">Engineering Applications of Artificial Intelligence · 182, 115920</p></div></article>
+<article class="publication"><span class="year">2026</span><div><h3><a href="https://doi.org/10.1016/j.apenergy.2026.127378">A Comprehensive Review of Deep Learning for Solar Nowcasting: Enhancing Accuracy, Reliability, and Interpretability</a></h3><p class="pub-authors">Wang, Z., Wu, S., Huang, Y., Liu, R., &amp; <strong>Liu, X.</strong></p><p class="pub-venue">Applied Energy · 407, 127378</p></div></article>
+<article class="publication"><span class="year">2026</span><div><h3><a href="https://orbit.dtu.dk/en/publications/beyond-missing-data-imputation-information-theoretic-coupling-of-/">Beyond Missing Data Imputation: Information-Theoretic Coupling of Missingness and Class Imbalance for Optimal Irregular Time Series Classification</a></h3><p class="pub-authors">Qin, X., Liu, M., Wang, W., Li, S., Li, T., <strong>Liu, X.</strong>, &amp; Cheng, X.</p><p class="pub-venue">Proceedings of AAAI 2026 · 24945–24953</p></div></article>
+<details><summary>Earlier selected publications</summary><article class="publication">
+                            <span class="year">2025</span>
+                            <div>
+                                <h3>PolypSense3D: A Multi-Source Benchmark Dataset for Depth-Aware Polyp Size Measurement in Endoscopy</h3>
+                                <p class="pub-authors">Liu, R., Wang, L., Mingming, Z., Zhang, J., Zhang, H., <strong>Liu, X.</strong>, Cheng, X., Chan, S., Shen, Y., Dai, S., Yan, Y., Jin, Y., &amp; Lyu, L.</p>
+                                <p class="pub-venue"><em>NeurIPS 2025</em> Datasets &amp; Benchmarks Track. Resources: <a href="https://github.com/HNUicda/PolypSense3D">Code</a>, <a href="https://doi.org/10.7910/DVN/K13H89">Dataset DOI</a>.</p>
                             </div>
                         </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2025</span>
-                            <div class="pub-details">
-                                <p class="pub-title">PolypSense3D: A Multi-Source Benchmark Dataset for Depth-Aware Polyp Size Measurement in Endoscopy</p>
-                                <p class="pub-authors">Liu, R., Wang, L., Mingming, Z., Zhang, J., Zhang, H., <strong>Liu, X.</strong>, Cheng, X., Chan, S., Shen, Y., Dai, S., Yan, Y., Jin, Y., & Lyu, L.</p>
-                                <p class="pub-venue"><em>NeurIPS 2025</em> Datasets & Benchmarks Track. Resources: <a href="https://github.com/HNUicda/PolypSense3D" target="_blank">Code</a>, <a href="https://doi.org/10.7910/DVN/K13H89" target="_blank">Dataset DOI</a>.</p>
-                            </div>
-                        </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2025</span>
-                            <div class="pub-details">
-                                <p class="pub-title">FedFree: Breaking Knowledge-sharing Barriers through Layer-wise Alignment in Heterogeneous Federated Learning</p>
-                                <p class="pub-authors">Du, H., Xiang, Y., Cai, Y., <strong>Liu, X.</strong>, Wu, Z., Huo, H., & Long, G.</p>
+<article class="publication">
+                            <span class="year">2025</span>
+                            <div>
+                                <h3>FedFree: Breaking Knowledge-sharing Barriers through Layer-wise Alignment in Heterogeneous Federated Learning</h3>
+                                <p class="pub-authors">Du, H., Xiang, Y., Cai, Y., <strong>Liu, X.</strong>, Wu, Z., Huo, H., &amp; Long, G.</p>
                                 <p class="pub-venue"><em>NeurIPS 2025</em>. CC BY 4.0.</p>
                             </div>
                         </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2024</span>
-                            <div class="pub-details">
-                                <p class="pub-title">FRAME: Feature Rectification for Class Imbalance Learning</p>
-                                <p class="pub-authors">Cheng, X., Shi, F., Zhang, Y., Li, H., <strong>Liu, X.</strong>, & Chen, S.</p>
-                                <p class="pub-venue"><em>IEEE Transactions on Knowledge and Data Engineering</em></p>
-                            </div>
-                        </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2025</span>
-                            <div class="pub-details">
-                                <p class="pub-title">pyFAST: A Modular PyTorch Framework for Time Series Modeling with Multi-source and Sparse Data</p>
-                                <p class="pub-authors">Wang, Z., Wu, S., Hu, Y., & <strong>Liu, X.</strong></p>
+<article class="publication">
+                            <span class="year">2025</span>
+                            <div>
+                                <h3>pyFAST: A Modular PyTorch Framework for Time Series Modeling with Multi-source and Sparse Data</h3>
+                                <p class="pub-authors">Wang, Z., Wu, S., Hu, Y., &amp; <strong>Liu, X.</strong></p>
                                 <p class="pub-venue"><em>arXiv preprint</em> arXiv:2508.18891</p>
                             </div>
                         </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2025</span>
-                            <div class="pub-details">
-                                <p class="pub-title">A privacy-preserving heterogeneous federated learning framework with class imbalance learning for electricity theft detection</p>
-                                <p class="pub-authors">Wen, H., <strong>Liu, X.</strong>, Lei, B., Yang, M., Cheng, X., & Chen, Z.</p>
+<article class="publication">
+                            <span class="year">2025</span>
+                            <div>
+                                <h3>A privacy-preserving heterogeneous federated learning framework with class imbalance learning for electricity theft detection</h3>
+                                <p class="pub-authors">Wen, H., <strong>Liu, X.</strong>, Lei, B., Yang, M., Cheng, X., &amp; Chen, Z.</p>
                                 <p class="pub-venue"><em>Applied Energy</em>, 378, 124789</p>
                             </div>
                         </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2025</span>
-                            <div class="pub-details">
-                                <p class="pub-title">Adaptive expert fusion model for online wind power prediction</p>
-                                <p class="pub-authors">Wang, R., Wu, J., Cheng, X., <strong>Liu, X.</strong>, & Qiu, H.</p>
+<article class="publication">
+                            <span class="year">2025</span>
+                            <div>
+                                <h3>Adaptive expert fusion model for online wind power prediction</h3>
+                                <p class="pub-authors">Wang, R., Wu, J., Cheng, X., <strong>Liu, X.</strong>, &amp; Qiu, H.</p>
                                 <p class="pub-venue"><em>Neural Networks</em>, 184, 107022</p>
                             </div>
                         </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2025</span>
-                            <div class="pub-details">
-                                <p class="pub-title">Temporal structure-preserving transformer for industrial load forecasting</p>
-                                <p class="pub-authors">Wu, S., Wang, Z., <strong>Liu, X.</strong>, Zhao, Y., Hu, Y., & Huang, Y.</p>
+<article class="publication">
+                            <span class="year">2025</span>
+                            <div>
+                                <h3>Temporal structure-preserving transformer for industrial load forecasting</h3>
+                                <p class="pub-authors">Wu, S., Wang, Z., <strong>Liu, X.</strong>, Zhao, Y., Hu, Y., &amp; Huang, Y.</p>
                                 <p class="pub-venue"><em>Neural Networks</em>, 107887</p>
                             </div>
                         </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2025</span>
-                            <div class="pub-details">
-                                <p class="pub-title">An integrated multi-criteria decision making framework for industrial excess heat recovery and utilization</p>
-                                <p class="pub-authors">Montella, L., <strong>Liu, X.</strong>, Monaco, R., Murino, T., & Nielsen, P. S.</p>
+<article class="publication">
+                            <span class="year">2025</span>
+                            <div>
+                                <h3>An integrated multi-criteria decision making framework for industrial excess heat recovery and utilization</h3>
+                                <p class="pub-authors">Montella, L., <strong>Liu, X.</strong>, Monaco, R., Murino, T., &amp; Nielsen, P. S.</p>
                                 <p class="pub-venue"><em>Energy</em>, 318, 134721</p>
                             </div>
                         </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2024</span>
-                            <div class="pub-details">
-                                <p class="pub-title">Temporal collaborative attention for wind power forecasting</p>
-                                <p class="pub-authors">Hu, Y., Liu, H., Wu, S., Zhao, Y., Wang, Z., & <strong>Liu, X.</strong></p>
+<article class="publication">
+                            <span class="year">2024</span>
+                            <div>
+                                <h3>FRAME: Feature Rectification for Class Imbalance Learning</h3>
+                                <p class="pub-authors">Cheng, X., Shi, F., Zhang, Y., Li, H., <strong>Liu, X.</strong>, &amp; Chen, S.</p>
+                                <p class="pub-venue"><em>IEEE Transactions on Knowledge and Data Engineering</em></p>
+                            </div>
+                        </article>
+<article class="publication">
+                            <span class="year">2024</span>
+                            <div>
+                                <h3>Temporal collaborative attention for wind power forecasting</h3>
+                                <p class="pub-authors">Hu, Y., Liu, H., Wu, S., Zhao, Y., Wang, Z., &amp; <strong>Liu, X.</strong></p>
                                 <p class="pub-venue"><em>Applied Energy</em>, 357, 122502</p>
                             </div>
                         </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2024</span>
-                            <div class="pub-details">
-                                <p class="pub-title">Grid search with a weighted error function: Hyper-parameter optimization for financial time series forecasting</p>
-                                <p class="pub-authors">Zhao, Y., Zhang, W., & <strong>Liu, X.</strong></p>
+<article class="publication">
+                            <span class="year">2024</span>
+                            <div>
+                                <h3>Grid search with a weighted error function: Hyper-parameter optimization for financial time series forecasting</h3>
+                                <p class="pub-authors">Zhao, Y., Zhang, W., &amp; <strong>Liu, X.</strong></p>
                                 <p class="pub-venue"><em>Applied Soft Computing</em>, 154, 111362</p>
                             </div>
                         </article>
-                        <article class="pub-item">
-                            <span class="pub-year">2023</span>
-                            <div class="pub-details">
-                                <p class="pub-title">A systematic review of data-driven approaches to fault diagnosis and early warning</p>
+<article class="publication">
+                            <span class="year">2023</span>
+                            <div>
+                                <h3>A systematic review of data-driven approaches to fault diagnosis and early warning</h3>
                                 <p class="pub-authors">Peng, J., Kimmig, A., Wang, D., Niu, Z., Zhi, F., Wang, J., <strong>Liu, X.</strong>, et al.</p>
                                 <p class="pub-venue"><em>Journal of Intelligent Manufacturing</em>, 34(8), 3277-3304</p>
                             </div>
-                        </article>
-                    </div>
-                    <aside class="publications-sidebar">
-                        <div class="sidebar-box">
-                            <h3>Open Source Tools</h3>
-                            <ul class="tool-list">
-                                <li><a href="https://github.com/freepose/pyFAST" target="_blank"><i class="fab fa-github"></i> pyFAST</a><span>Advanced time series framework (53 ⭐)</span></li>
-                                <li><a href="https://api.flexsus.org" target="_blank"><i class="fas fa-external-link-alt"></i> FlexSUS</a><span>Urban energy decision platform</span></li>
-                                <li><a href="https://github.com/xiufengliu/SEGSys" target="_blank"><i class="fab fa-github"></i> SEGSys</a><span>Energy consumption segmentation</span></li>
-                                <li><a href="https://github.com/xiufengliu/SMAS" target="_blank"><i class="fab fa-github"></i> SMAS</a><span>Smart meter analytics system</span></li>
-                            </ul>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <section id="teaching" class="section teaching-section">
-            <div class="container">
-                <h2 class="section-title">Teaching & Supervision</h2>
-                <div class="teaching-content">
-                    <div class="teaching-main">
-                        <h3>Courses</h3>
-                        <div class="course-item">
-                            <h4>Smart Cities (42282)</h4>
-                            <p class="course-meta">DTU · 2019–2022 · 170–200 contact hours per edition</p>
-                            <p>Focus on urban data infrastructures, civic innovation, and digital ethics.</p>
-                        </div>
-                        <div class="course-item">
-                            <h4>Smart, Connected & Livable Cities (42280)</h4>
-                            <p class="course-meta">DTU · Fall 2018 · 170 hours</p>
-                            <p>Studio-based course integrating IoT sensing with policy analysis.</p>
-                        </div>
-                        <div class="course-item">
-                            <h4>Computer Science Foundations</h4>
-                            <p class="course-meta">Database Systems (2010) · OOP in C# (2008–2009) · OOD & OOA in Java (2009)</p>
-                            <p>Project-led pedagogy emphasizing software craftsmanship and data quality.</p>
-                        </div>
-                    </div>
-                    <aside class="teaching-sidebar">
-                        <div class="sidebar-box">
-                            <h3>Current Supervision</h3>
-                            <h4>Postdocs</h4>
-                            <ul class="student-list">
-                                <li>Ruyu Liu (2025–2027)</li>
-                                <li>Arega Getaneh Abate (2025–2026)</li>
-                                <li>Xu Cheng (2024–2026)</li>
-                            </ul>
-                            <h4>PhD Students</h4>
-                            <ul class="student-list">
-                                <li>Yusen Liu (Co-supervisor)</li>
-                                <li>Mofan Duan (Co-supervisor)</li>
-                            </ul>
-                        </div>
-                        <div class="sidebar-box">
-                            <h3>Recent Alumni</h3>
-                            <ul class="student-list">
-                                <li>Zhibin Niu (Postdoc, 2022)</li>
-                                <li>Hanguan Wen (PhD, 2024)</li>
-                                <li>Qianyun Wen (PhD, 2023)</li>
-                                <li>Marco Biemann (PhD, 2023)</li>
-                                <li>Jiawei Wang (Postdoc, 2023)</li>
-                            </ul>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <section id="service" class="section service-section">
-            <div class="container">
-                <h2 class="section-title">Academic Service</h2>
-                <div class="service-grid">
-                    <div class="service-box">
-                        <h3><i class="fas fa-edit"></i> Editorial Roles</h3>
-                        <ul>
-                            <li>Associate Editor, <em>Cleaner Engineering and Technology</em> (Elsevier)</li>
-                            <li>Guest Editor, Edge Machine Learning special issue, <em>Applied Soft Computing</em></li>
-                            <li>Guest Editor, Advanced Building Energy Systems, <em>Energies</em></li>
-                        </ul>
-                    </div>
-                    <div class="service-box">
-                        <h3><i class="fas fa-check-circle"></i> Review Activities</h3>
-                        <p>Regular reviewer for IEEE TSG, IEEE Big Data, IEEE IoT Journal, Applied Energy, Energy & Buildings, Information Systems, DKE, KAIS, and Nature Scientific Reports.</p>
-                        <p>Conference service for VLDB, EDBT, DaWaK, DOLAP, IoTBG, MobiSPC, EIA, IEEE BigData, and related venues.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="section contact-section">
-            <div class="container">
-                <h2 class="section-title">Contact</h2>
-                <div class="contact-content">
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <strong>Email</strong>
-                                <p><a href="mailto:xiuli@dtu.dk">xiuli@dtu.dk</a></p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div>
-                                <strong>Office</strong>
-                                <p>Building 424, room 006<br>DTU Lyngby Campus<br>2800 Kgs. Lyngby, Denmark</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-users"></i>
-                            <div>
-                                <strong>Affiliation</strong>
-                                <p>Energy Economics & Modelling Group<br>Department of Technology, Management and Economics</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-links">
-                        <h3>Academic Profiles</h3>
-                        <div class="profile-links">
-                            <a href="https://orbit.dtu.dk/en/persons/xiufeng-liu" class="profile-link" target="_blank">
-                                <i class="fas fa-university"></i>
-                                <span>DTU ORBIT</span>
-                            </a>
-                            <a href="https://scholar.google.com/citations?user=pbf7EH4AAAAJ&hl=en" class="profile-link" target="_blank">
-                                <i class="fas fa-graduation-cap"></i>
-                                <span>Google Scholar</span>
-                            </a>
-                            <a href="https://orcid.org/0000-0001-5133-6688" class="profile-link" target="_blank">
-                                <i class="fab fa-orcid"></i>
-                                <span>ORCID</span>
-                            </a>
-                            <a href="https://github.com/xiufengliu" class="profile-link" target="_blank">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; <span class="current-year"></span> Xiufeng Liu. Technical University of Denmark.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+                        </article></details>
+</div></section>
+<section class="block" id="projects" aria-labelledby="projects-title"><h2 id="projects-title">Projects &amp; software</h2><div>
+<article class="project"><span class="label">S3EM</span><h3><a href="https://cordis.europa.eu/project/id/101154277">Semantic 3D energy models for building photovoltaics</a></h3><p class="meta">Principal investigator at DTU · 2025–2027</p><p>Combines multimodal building data with optimisation to assess where photovoltaics can be placed and how they can work with other building energy systems.</p></article>
+<article class="project"><span class="label">OPTIX</span><h3><a href="https://orbit.dtu.dk/en/projects/optimising-positive-energy-districts-through-interoperable-digita/">Digital platforms for positive-energy districts</a></h3><p class="meta">Project participant · 2024–2027</p><p>Develops and tests interoperable tools for coordinating local renewable generation, storage and demand flexibility.</p></article>
+<article class="project"><span class="label">RE-INTEGRATE</span><h3><a href="https://cordis.europa.eu/project/id/101118217">Climate-compatible energy planning across Africa and Europe</a></h3><p class="meta">Project participant · Horizon Europe</p><p>Co-develops planning methods and modelling tools with partners in the African and European Unions.</p></article>
+<article class="project"><span class="label">ANSWER</span><h3><a href="https://orbit.dtu.dk/en/projects/a-heterogeneous-distributed-prediction-model-for-wind-solar-energ/">Distributed wind and solar power forecasting</a></h3><p class="meta">Main supervisor · Completed in 2026</p><p>Studied how heterogeneous data and distributed learning can support renewable generation forecasts.</p></article>
+<article class="project"><span class="label">BEGONIA</span><h3><a href="https://orbit.dtu.dk/en/projects/enabling-the-internet-of-energy-and-optimized-transport-through-c/">Cross-border digital platforms for energy and transport</a></h3><p class="meta">Project participant · Completed in 2026</p><p>Explored how data infrastructure can support cross-border coordination in energy and mobility.</p></article>
+<article class="project"><h3>Open-source software</h3><p><a href="https://github.com/freepose/pyFAST">pyFAST</a> for time-series modelling, <a href="https://github.com/xiufengliu/SEGSys">SEGSys</a> for energy-use segmentation, and <a href="https://github.com/xiufengliu/SMAS">SMAS</a> for smart-meter analytics.</p></article>
+</div></section>
+<section class="block" id="teaching" aria-labelledby="teaching-title"><h2 id="teaching-title">Teaching &amp; supervision</h2><div class="flow">
+<article class="highlights"><p class="label">Spring 2027 · MSc thesis topic</p><h3>Explainable forecasting for district heating and electricity demand</h3><p class="prose">Develop and compare forecasting models under changes in weather, prices and demand. Possible directions include feature attribution, uncertainty quantification, and seasonal robustness.</p><p><a href="https://www.man.dtu.dk/-/media/institutter/management/education/thesis-projects/dtu_management_thesis_folder-spring-2027.pdf#page=36">DTU thesis catalogue</a> · <a href="mailto:xiuli@dtu.dk">Contact me about this topic</a></p></article>
+<div class="columns"><div><h3>Selected past teaching</h3><ul><li>Smart Cities (DTU 42282)</li><li>Smart, Connected &amp; Livable Cities (DTU 42280)</li><li>Database systems and software design</li></ul></div><div><h3>How I supervise</h3><p class="prose">I work with students to define a feasible research question, set milestones, and document methods and results so they can be reproduced.</p></div></div>
+</div></section>
+<section class="block" id="about" aria-labelledby="about-title"><h2 id="about-title">Background</h2><div class="flow"><p class="prose">I received my PhD in computer science from Aalborg University. Before joining DTU, I held research appointments at the University of Waterloo, IBM Canada, and Åbo Akademi University.</p><div id="service"><h3>Academic service</h3><p class="prose">Editorial and peer-review service across energy systems, data management, and applied machine learning.</p></div></div></section>
+<section class="block" id="contact" aria-labelledby="contact-title"><h2 id="contact-title">Contact</h2><div><p><strong>Xiufeng Liu</strong> · <a href="mailto:xiuli@dtu.dk">xiuli@dtu.dk</a></p><p class="prose">Department of Technology, Management and Economics<br>Technical University of Denmark<br>Produktionstorvet, Building 424, Room 006<br>2800 Kongens Lyngby, Denmark</p></div></section>
+</main>
+<footer><div class="wrap">Xiufeng Liu · Technical University of Denmark</div></footer>
 </body>
 </html>
