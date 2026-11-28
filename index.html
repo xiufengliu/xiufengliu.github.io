@@ -17,6 +17,9 @@ header{border-bottom:1px solid var(--line)}nav{padding:1.05rem 0;display:flex;ga
 footer{border-top:1px solid var(--line);padding:1.35rem 0 2rem;color:var(--muted);font-size:.9rem}
 @media(max-width:44rem){.block{grid-template-columns:1fr}.nav-links{gap:.45rem .9rem}.hero{gap:1.2rem}.columns{grid-template-columns:1fr}}
 @media(max-width:31rem){.wrap{width:calc(100% - 2rem)}.hero{grid-template-columns:1fr}.portrait{grid-row:1;width:7rem}.publication{grid-template-columns:1fr;gap:.15rem}nav{align-items:flex-start;flex-direction:column}.hero .links{gap:.4rem .8rem}}
+.book-highlight{display:grid;grid-template-columns:minmax(0,1fr) clamp(4.5rem,14vw,7.75rem);align-items:center;gap:clamp(.75rem,2.6vw,1.5rem)}
+.book-cover{display:block;align-self:start}.book-cover img{width:100%;height:auto;border:1px solid var(--line)}
+@media(max-width:26rem){.book-highlight{padding:.9rem;gap:.7rem}}
 </style>
 </head>
 <body>
@@ -38,7 +41,7 @@ footer{border-top:1px solid var(--line);padding:1.35rem 0 2rem;color:var(--muted
 <ul class="research-list"><li><strong>Energy forecasting and analytics.</strong> Explainable forecasts for electricity, district heating and renewable generation, and anomaly detection in smart-meter data.</li><li><strong>Learning from distributed and multimodal data.</strong> Federated learning, irregular time series, and combining sensor signals with contextual information using language models.</li><li><strong>Decision support for buildings and districts.</strong> Online optimisation, digital energy models, and interoperable platforms for local renewable energy and flexibility.</li></ul>
 </div></section>
 <section class="block" id="news" aria-labelledby="news-title"><h2 id="news-title">Highlights</h2><div class="flow">
-<article class="highlights"><p class="label">Forthcoming book · Springer</p><h3><a href="https://link.springer.com/book/9789819238996">Deep Learning for Energy Forecasting</a></h3><p class="prose">From RNNs to Transformers: Building Production-Ready Forecasters. Covers model design, uncertainty, reproducible evaluation, and deployment for energy time series.</p></article>
+<article class="highlights book-highlight"><div><p class="label">Forthcoming book · Springer</p><h3><a href="https://link.springer.com/book/9789819238996">Deep Learning for Energy Forecasting</a></h3><p class="prose">From RNNs to Transformers: Building Production-Ready Forecasters. Covers model design, uncertainty, reproducible evaluation, and deployment for energy time series.</p></div><a class="book-cover" href="https://link.springer.com/book/9789819238996"><img src="https://media.springernature.com/w158/springer-static/cover/book/978-981-92-3899-6.jpg?as=webp" width="158" height="238" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Cover of Deep Learning for Energy Forecasting, from Springer"></a></article>
 <ul class="news-list"><li><a href="#publications">2026 publications</a> include work on building energy optimisation, multimodal forecasting, and solar nowcasting.</li><li><a href="#teaching">Spring 2027 MSc supervision</a> includes explainable forecasting for district heating and electricity demand.</li></ul>
 </div></section>
 <section class="block" id="publications" aria-labelledby="publications-title"><h2 id="publications-title">Selected publications</h2><div>
