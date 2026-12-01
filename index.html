@@ -39,28 +39,31 @@ nav a:hover{text-decoration:underline}
   position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(7rem,12rem);
   grid-template-areas:"identity portrait" "summary portrait";column-gap:clamp(1rem,6vw,5rem);row-gap:.85rem;
   align-items:center;margin-block:clamp(.85rem,3.4vw,2.6rem) 0;padding:clamp(1.35rem,4.4vw,3.5rem);
-  background:linear-gradient(122deg,#0e2338 12%,#143c50 100%);color:#fff;border:1px solid #214457;border-radius:1rem;overflow:hidden
+  background:linear-gradient(122deg,#f5f9fc 12%,#eaf3f8 100%);color:#17344a;border:1px solid #d5e4ec;border-radius:1rem;overflow:hidden
 }
-.hero::before{content:"";position:absolute;z-index:-1;inset:0 0 0 52%;pointer-events:none;
-  background-image:linear-gradient(#a9ece520 1px,transparent 1px),linear-gradient(90deg,#a9ece520 1px,transparent 1px);
+.hero::before{content:"";position:absolute;z-index:-1;inset:0 0 0 73%;pointer-events:none;
+  background-image:linear-gradient(#54798614 1px,transparent 1px),linear-gradient(90deg,#54798614 1px,transparent 1px);
   background-size:27px 27px;mask-image:linear-gradient(90deg,transparent,#000 95%)
 }
 .hero-identity{grid-area:identity}
 .hero-summary{grid-area:summary}
 .hero h1{font-size:clamp(3rem,7.45vw,5.15rem);line-height:1;letter-spacing:-.047em;margin:.34rem 0 .48rem}
-.eyebrow{color:var(--teal-light);font-size:.83rem;font-weight:730;text-transform:uppercase;letter-spacing:.12em}
-.affiliation{font-weight:640;color:#e4f2f8}
-.intro{font-size:clamp(1.02rem,1.65vw,1.17rem);max-width:58ch;color:#dbe9f1}
-.hero a{color:#e9f8ff}
-.hero a:focus-visible{outline-color:#a9ece5}
+.hero .eyebrow{color:#126466;font-size:.83rem;font-weight:730;text-transform:uppercase;letter-spacing:.12em}
+.hero .affiliation{font-weight:640;color:#17344a}
+.hero .intro{font-size:clamp(1.02rem,1.65vw,1.17rem);max-width:58ch;color:#4a6172}
+.hero a{color:#126466}
+.hero a:focus-visible{outline-color:#126466}
 .hero .links{gap:.15rem .65rem;margin-top:.72rem}
 .hero .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 .62rem;font-size:.9rem;font-weight:650;text-decoration:none}
 .hero .links a:hover{text-decoration:underline}
-.hero .links li:first-child a{padding-inline:.75rem;border-radius:.38rem;background:#b5efe8;color:#0d3740}
-.hero-updates{gap:0 1.15rem;margin-top:.56rem;padding-top:.37rem;border-top:1px solid #badbea50;font-size:.9rem;font-weight:650}
+.hero .links li:first-child a{padding-inline:.75rem;border-radius:.38rem;background:#dcefeb;color:#126466}
+.hero-updates{gap:0 1.15rem;margin-top:.56rem;padding-top:.37rem;border-top:1px solid #cbdde7;font-size:.9rem;font-weight:650}
 .hero-updates a{display:inline-flex;align-items:center;min-height:44px}
-.hero .hero-award{color:#ffdfa2}
-.hero>.portrait{grid-area:portrait;align-self:center;justify-self:end;width:100%;margin:0;padding:.36rem;background:#fff;border:1px solid #d2e3e8;border-radius:.6rem;box-shadow:0 .85rem 2.1rem #0918266b}
+.hero-updates li:first-child a{font-weight:760}
+.hero .hero-award{color:#785212;text-decoration:none}
+.hero .hero-award span{padding:.12rem .45rem;border:1px solid #ead8aa;border-radius:.32rem;background:#fff4d9;text-decoration:underline;text-underline-offset:.2em}
+.hero .hero-award:hover span{text-decoration-thickness:.13em}
+.hero>.portrait{grid-area:portrait;align-self:center;justify-self:end;width:100%;margin:0;padding:.36rem;background:#fff;border:1px solid #d2e3e8;border-radius:.6rem;box-shadow:0 .4rem 1.2rem #17344a19}
 .portrait img{width:100%;border-radius:.34rem}
 .featured{padding:clamp(1.8rem,4.2vw,3rem) 0 clamp(2.25rem,5vw,3.6rem)}
 .feature-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;margin-bottom:1rem}
@@ -189,7 +192,7 @@ footer .wrap{display:flex;gap:.5rem 1.1rem;flex-wrap:wrap;align-items:center;jus
 <p class="affiliation">Senior Researcher · DTU Management</p></div>
 <div class="hero-summary"><p class="intro">I develop machine learning methods and data systems for energy forecasting, anomaly detection, and operational decisions in buildings, power grids, and urban districts.</p>
 <ul class="links"><li><a href="https://orbit.dtu.dk/en/persons/xiufeng-liu/">DTU Orbit</a></li><li><a href="https://scholar.google.com/citations?user=pbf7EH4AAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://orcid.org/0000-0001-5133-6688">ORCID</a></li><li><a href="https://github.com/xiufengliu">GitHub</a></li><li><a href="mailto:xiuli@dtu.dk">Email</a></li></ul>
-<ul class="hero-updates" aria-label="Research highlights"><li><a href="#aaai-2027">Two papers accepted at AAAI 2027</a></li><li><a class="hero-award" href="#eia-2026-best-paper">EI.A 2026 Best Paper</a></li><li><a href="#homepeds">HOMEPEDS · Jan 2027</a></li><li><a href="#top-cited-scientists">Top 2% in AI &amp; Image Processing</a></li></ul>
+<ul class="hero-updates" aria-label="Research highlights"><li><a href="#aaai-2027">Two papers accepted at AAAI 2027</a></li><li><a class="hero-award" href="#eia-2026-best-paper"><span>EI.A 2026 Best Paper</span></a></li><li><a href="#homepeds">HOMEPEDS · Jan 2027</a></li><li><a href="#top-cited-scientists">Top 2% in AI &amp; Image Processing</a></li></ul>
 </div>
 <figure class="portrait"><img src="xiufeng.png" alt="Portrait of Xiufeng Liu" width="341" height="447" decoding="async"></figure>
 </section>
